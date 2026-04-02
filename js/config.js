@@ -3,6 +3,9 @@
  * Todas as constantes são imutáveis (Object.freeze).
  */
 
+// Namespace global de páginas (deve ser inicializado antes dos módulos de página)
+window.Pages = window.Pages || {};
+
 const ROLES = Object.freeze({
   CORREGEDOR:  { label:'Gabinete / Corregedor',         short:'Corregedor',   canWrite:false, canManageUsers:false, seeAllMPs:true,  color:'#7c3aed', bg:'#ede9fe' },
   COCI:        { label:'Membro Auxiliar COCI',           short:'COCI',         canWrite:true,  canManageUsers:false, seeAllMPs:true,  color:'#1d4ed8', bg:'#dbeafe' },
