@@ -30,9 +30,9 @@ Pages.Dashboard = (() => {
       ${isReadOnly ? UI.readonlyNotice('Você tem acesso somente de leitura.') : ''}
       ${vencidas.length ? `<div class="alert-banner alert-danger" onclick="Router.navigate('proposicoes')">
         <span class="alert-icon">🚨</span>
-        <span class="alert-text">${vencidas.length} proposição(ões) com prazo vencido sem encerramento.</span>
+        <span class="alert-text">${vencidas.length} proposição(ões) com prazo vencido — MP Precisa Agir.</span>
         <span class="alert-link">Ver →</span></div>` : ''}
-      ${pendVal.length && u.role==='COCI' ? `<div class="alert-banner alert-warning" onclick="Router.navigate('validacao')">
+      ${pendVal.length && u.role==='COCI' ? `<div class="alert-banner alert-warning" onclick="Router.navigate('avaliar-decidir')">
         <span class="alert-icon">⏳</span>
         <span class="alert-text">${pendVal.length} movimentação(ões) aguardando validação do NAD.</span>
         <span class="alert-link">Fila →</span></div>` : ''}
@@ -40,9 +40,9 @@ Pages.Dashboard = (() => {
         <div class="stat-card" style="border-left-color:#6366f1"><div class="stat-label">Total</div><div class="stat-value">${total}</div><div class="stat-sub">${State.get().correicoes.length} correições</div></div>
         <div class="stat-card" style="border-left-color:#10b981"><div class="stat-label">Finalizadas</div><div class="stat-value">${finalizadas}</div><div class="stat-sub">${taxa}% cumprimento</div></div>
         <div class="stat-card" style="border-left-color:#3b82f6"><div class="stat-label">Em Andamento</div><div class="stat-value">${emAndamento}</div></div>
-        <div class="stat-card" style="border-left-color:#ef4444"><div class="stat-label">Prazo Vencido</div><div class="stat-value">${vencidas.length}</div></div>
+        <div class="stat-card" style="border-left-color:#ef4444"><div class="stat-label">⚠ Prazo Vencido</div><div class="stat-value">${vencidas.length}</div></div>
         ${u.role==='COCI'
-          ? `<div class="stat-card clickable" style="border-left-color:#f59e0b" onclick="Router.navigate('validacao')">
+          ? `<div class="stat-card clickable" style="border-left-color:#f59e0b" onclick="Router.navigate('avaliar-decidir')">
               <div class="stat-label">Aguard. Validação</div><div class="stat-value">${pendVal.length}</div>
               ${pendVal.length?`<div class="stat-alert-dot">${pendVal.length}</div>`:''}
              </div>`
@@ -54,7 +54,7 @@ Pages.Dashboard = (() => {
       </div>
       ${vencidas.length ? `
       <div class="card mt-14">
-        <div class="chart-title" style="margin-bottom:12px">🚨 Prazo Vencido</div>
+        <div class="chart-title" style="margin-bottom:12px">⚠ Prazo Vencido — MP Precisa Agir</div>
         <table><thead><tr><th>Número</th><th>Órgão</th><th>Assunto</th><th>Prazo</th></tr></thead>
         <tbody>${vencidas.map(p=>`<tr onclick="Pages.Proposicoes.viewById(${p.id})" style="cursor:pointer">
           <td><span class="chip chip-red">${p.numero}</span></td>
@@ -65,11 +65,11 @@ Pages.Dashboard = (() => {
       </div>` : ''}`;
 
     const stCounts = {
-      'Finalizada':          props.filter(p=>p.status.includes('finalizada')).length,
-      'Em andamento':        props.filter(p=>p.status.includes('em_andamento')).length,
-      'Pendente':            props.filter(p=>p.status.includes('pendente')).length,
-      'Aguard. comprovação': props.filter(p=>p.status.includes('aguardando_comprovacao')).length,
-      'Prejudicada':         props.filter(p=>p.status.includes('prejudicada')).length,
+      '✅ Cumprida':            props.filter(p=>p.status.includes('finalizada')).length,
+      '⏳ NAD Avaliando':       props.filter(p=>p.status.includes('em_andamento')).length,
+      '🎯 MP Precisa Agir':    props.filter(p=>p.status.includes('pendente')).length,
+      '🎯 Aguard. Comprovação': props.filter(p=>p.status.includes('aguardando_comprovacao')).length,
+      '⊘ Não se Aplica Mais':  props.filter(p=>p.status.includes('prejudicada')).length,
     };
     new Chart(document.getElementById('pieChart'), {
       type:'doughnut',
@@ -123,7 +123,7 @@ Pages.Dashboard = (() => {
   function renderPorSituacao() {
     const props = State.get().proposicoes;
     const groups = [
-      { t:'🚨 Prazo Vencido', b:'#fecaca', items:props.filter(UI.isVencida) },
+      { t:'⚠ Prazo Vencido — MP Precisa Agir', b:'#fecaca', items:props.filter(UI.isVencida) },
       { t:'⚡ Urgentes',      b:'#fecaca', items:props.filter(p=>p.prioridade==='urgente'&&!p.status.includes('encerrada')) },
       { t:'⏳ Aguard. Comprovação', b:'#fde68a', items:props.filter(p=>p.status.includes('aguardando_comprovacao')) },
       { t:'🔍 Em Análise',   b:'#bfdbfe', items:props.filter(p=>p.status.includes('em_analise')) },

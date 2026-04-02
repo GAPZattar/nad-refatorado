@@ -1,4 +1,4 @@
-/** pages/membro.js — Portal do correicionado (role MEMBRO) */
+/** pages/membro.js — Portal do Membro do MP (role MEMBRO) */
 Pages.Membro = (() => {
 
   function renderPainel() {
@@ -20,7 +20,7 @@ Pages.Membro = (() => {
       ${emVal.length?`<div class="alert-banner alert-warning">
         <span class="alert-icon">⏳</span><span class="alert-text">${emVal.length} movimentação(ões) aguardando análise do NAD.</span></div>`:''}
       ${vencidas.length?`<div class="alert-banner alert-danger" onclick="Router.navigate('minhas-props')">
-        <span class="alert-icon">🚨</span><span class="alert-text">${vencidas.length} proposição(ões) com prazo vencido!</span>
+        <span class="alert-icon">🚨</span><span class="alert-text">${vencidas.length} proposição(ões) com prazo vencido — MP Precisa Agir!</span>
         <span class="alert-link">Verificar →</span></div>`:''}
       <div class="stats-grid stats-grid-4 mb-14">
         <div class="stat-card" style="border-left-color:#6366f1"><div class="stat-label">Total</div><div class="stat-value">${minhas.length}</div></div>
@@ -104,10 +104,14 @@ Pages.Membro = (() => {
         <div class="text-muted">${p.orgaoResponsavel} · ${p.unidade}</div>
       </div>
       ${devolvida.length?`
-      <div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:12px;padding:14px 18px;margin-bottom:14px">
-        <div style="font-size:12px;font-weight:700;color:#991b1b;margin-bottom:6px">↩️ Nota do NAD</div>
-        <div style="font-size:13px;color:#7f1d1d;line-height:1.6">${devolvida.slice(-1)[0].notaNAD}</div>
-        <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="Router.navigate('informar-mov')">Reenviar movimentação</button>
+      <div style="background:#fef2f2;border:2px solid #dc2626;border-radius:12px;padding:18px 20px;margin-bottom:14px">
+        <div style="font-size:14px;font-weight:800;color:#991b1b;margin-bottom:10px">↩️ Complementação Solicitada pelo NAD</div>
+        <div style="background:#fff;border:1px solid #fecaca;border-radius:8px;padding:12px;margin-bottom:12px">
+          <div style="font-size:11px;font-weight:700;color:#b91c1c;margin-bottom:4px;text-transform:uppercase">Nota do NAD:</div>
+          <div style="font-size:13px;color:#7f1d1d;line-height:1.6">${devolvida.slice(-1)[0].notaNAD}</div>
+        </div>
+        <div style="font-size:12px;color:#991b1b;font-style:italic;margin-bottom:12px">Esta é uma solicitação de complementação. Complemente as informações solicitadas acima e reenvie — não é necessário criar um informe novo do zero.</div>
+        <button class="btn btn-primary btn-sm" onclick="Router.navigate('informar-mov')">↩️ Reenviar Complementação</button>
       </div>`:''}
       <div class="card mb-14">
         <div class="chart-title" style="margin-bottom:14px">Minhas Movimentações</div>
@@ -198,9 +202,10 @@ Pages.Membro = (() => {
     info.innerHTML = `<div style="background:#f8fafc;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:13px">
       <div style="font-weight:600;margin-bottom:4px">${p.descricao}</div>
       <div class="text-muted">Prazo: ${UI.fmt(p.prazoComprovacao)||'não definido'}</div>
-      ${dev.length?`<div style="margin-top:8px;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:8px">
-        <div style="font-size:11px;font-weight:700;color:#991b1b">↩️ Nota anterior do NAD:</div>
-        <div style="font-size:11px;color:#7f1d1d">${dev.slice(-1)[0].notaNAD}</div>
+      ${dev.length?`<div style="margin-top:8px;background:#fef2f2;border:2px solid #dc2626;border-radius:8px;padding:12px">
+        <div style="font-size:12px;font-weight:800;color:#991b1b;margin-bottom:4px">↩️ Complementação Solicitada pelo NAD:</div>
+        <div style="font-size:12px;color:#7f1d1d;line-height:1.5">${dev.slice(-1)[0].notaNAD}</div>
+        <div style="font-size:11px;color:#991b1b;font-style:italic;margin-top:6px">Complemente as informações acima — não é necessário repetir o que já foi enviado.</div>
       </div>`:''}
     </div>`;
   }

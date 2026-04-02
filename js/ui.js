@@ -35,7 +35,7 @@ const UI = (() => {
   function getPrazoBadge(p) {
     if (!p.prazoComprovacao || p.status.includes('encerrada')) return '';
     const d = diasRestantes(p.prazoComprovacao);
-    if (d < 0)   return `<span class="prazo-badge prazo-vencido">Vencido há ${Math.abs(d)}d</span>`;
+    if (d < 0)   return `<span class="prazo-badge prazo-vencido">⚠ Prazo Vencido — MP Precisa Agir (${Math.abs(d)}d)</span>`;
     if (d <= 15) return `<span class="prazo-badge prazo-urgente">⚠ ${d}d restantes</span>`;
     return `<span class="prazo-badge prazo-ok">${d}d restantes</span>`;
   }

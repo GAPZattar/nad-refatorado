@@ -13,12 +13,12 @@ Pages.Relatorios = (() => {
         </div>
       </div>
       <div class="stats-grid stats-grid-3 mb-20">
-        <div class="stat-card" style="border-left-color:#ef4444"><div class="stat-label">Prazo Vencido</div><div class="stat-value">${vencidas.length}</div></div>
+        <div class="stat-card" style="border-left-color:#ef4444"><div class="stat-label">⚠ Prazo Vencido</div><div class="stat-value">${vencidas.length}</div></div>
         <div class="stat-card" style="border-left-color:#f59e0b"><div class="stat-label">Sem Movimentação</div><div class="stat-value">${semMov.length}</div></div>
         <div class="stat-card" style="border-left-color:#6366f1"><div class="stat-label">Total</div><div class="stat-value">${props.length}</div></div>
       </div>
       ${vencidas.length?`<div class="card mb-14" style="border-left:4px solid #fecaca">
-        <div class="chart-title" style="margin-bottom:12px;color:#991b1b">🚨 Prazo Vencido (${vencidas.length})</div>
+        <div class="chart-title" style="margin-bottom:12px;color:#991b1b">⚠ Prazo Vencido — MP Precisa Agir (${vencidas.length})</div>
         <table><thead><tr><th>Número</th><th>Órgão</th><th>Descrição</th><th>Prazo</th></tr></thead>
         <tbody>${vencidas.map(p=>`<tr><td><span class="chip chip-red">${p.numero}</span></td><td>${p.orgaoResponsavel}</td><td class="ellipsis" style="max-width:280px">${p.descricao}</td><td>${UI.getPrazoBadge(p)}</td></tr>`).join('')}</tbody></table>
       </div>`:''}

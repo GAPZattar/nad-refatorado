@@ -135,7 +135,7 @@ Pages.Proposicoes = (() => {
 
       ${(p.movimentacoes||[]).length ? `
       <div class="card mb-14">
-        <div class="chart-title" style="margin-bottom:14px">Movimentações do Correicionado
+        <div class="chart-title" style="margin-bottom:14px">Movimentações do Membro do MP
           ${isNAD?`<span class="text-muted" style="font-weight:400;font-size:12px"> · ${(p.movimentacoes||[]).filter(m=>m.validacao==='pendente').length} aguardando validação</span>`:''}
         </div>
         ${(p.movimentacoes||[]).map(m=>`

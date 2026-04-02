@@ -73,22 +73,22 @@ const TAGS             = Object.freeze(['tecnologia','gestao-documental','recurs
 
 /**
  * STATUS_PROCESSUAL: estado do workflow da proposição no NAD
- * STATUS_VALORACAO:  avaliação qualitativa do cumprimento pelo correicionado
+ * STATUS_VALORACAO:  avaliação qualitativa do cumprimento pelo Membro do MP
  *
  * Proposição carrega ambos: status = [processual, valoracao]
  */
 const STATUS_PROCESSUAL = Object.freeze({
-  pendente:                { label:'Pendente',              cls:'badge-amber' },
-  em_analise:              { label:'Em análise',            cls:'badge-blue'  },
-  aguardando_comprovacao:  { label:'Aguard. comprovação',   cls:'badge-blue'  },
+  pendente:                { label:'🎯 MP Precisa Agir',    cls:'badge-blue'  },
+  em_analise:              { label:'⏳ NAD Avaliando',       cls:'badge-amber' },
+  aguardando_comprovacao:  { label:'🎯 MP Precisa Agir',    cls:'badge-blue'  },
   encerrada:               { label:'Encerrada',             cls:'badge-gray'  },
 });
 const STATUS_VALORACAO = Object.freeze({
-  nova:         { label:'Nova',                    cls:'badge-gray'   },
-  em_andamento: { label:'Em andamento',            cls:'badge-blue'   },
-  parcial:      { label:'Parcialmente cumprida',   cls:'badge-amber'  },
-  finalizada:   { label:'Finalizada',              cls:'badge-green'  },
-  prejudicada:  { label:'Prejudicada',             cls:'badge-gray'   },
+  nova:         { label:'Nova',                       cls:'badge-gray'   },
+  em_andamento: { label:'⏳ NAD Avaliando',            cls:'badge-amber'  },
+  parcial:      { label:'🔄 Em Andamento Parcial',     cls:'badge-purple' },
+  finalizada:   { label:'✅ Cumprida',                  cls:'badge-green'  },
+  prejudicada:  { label:'⊘ Não se Aplica Mais',       cls:'badge-gray'   },
 });
 
 /**

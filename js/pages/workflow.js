@@ -41,7 +41,7 @@ Pages.Workflow = (() => {
     State.updateMovimentacao(propId, movId, { validacao:'aprovada' });
     if (m.status === 'Cumprida') State.updateProposicao(propId, { status:['em_analise', p.status[1]] });
     UI.toast('Movimentação aprovada!');
-    Router.navigate('validacao');
+    Router.navigate('avaliar-decidir');
   }
 
   function openDevolucao(propId, movId) {
@@ -60,7 +60,7 @@ Pages.Workflow = (() => {
     if (!nota) { UI.toast('Insira a nota de devolução','warn'); return; }
     State.updateMovimentacao(propId, movId, { validacao:'devolvida', notaNAD:nota });
     UI.closeModal(); UI.toast('Movimentação devolvida.','warn');
-    Router.navigate('validacao');
+    Router.navigate('avaliar-decidir');
   }
 
   function openModalMovNAD(propId) {
@@ -174,12 +174,152 @@ Pages.Workflow = (() => {
     UI.closeModal(); UI.toast('Avaliação registrada!'); renderAvaliacao();
   }
 
+  // ── AVALIAR E DECIDIR (consolidação de Validação + Avaliação) ──
+  function renderAvaliarDecidir() {
+    const u = State.get().currentUser;
+    if (u.role !== 'COCI') { document.getElementById('mainContent').innerHTML = UI.permissionWall('Exclusivo membros COCI.'); return; }
+    const pendentes = State.pendentesValidacao();
+    const propsDecisao = State.get().proposicoes.filter(p =>
+      p.historico.some(h=>h.tipo==='comprovacao') ||
+      (p.movimentacoes||[]).some(m=>m.validacao==='aprovada'&&m.status==='Cumprida'));
+    document.getElementById('mainContent').innerHTML = `
+      <div class="page-header"><h1>Avaliar e Decidir</h1><p>Validação de movimentações e decisão sobre proposições</p></div>
+
+      ${UI.secDiv('Movimentações Pendentes de Validação')}
+      ${!pendentes.length
+        ? `<div class="card mb-14">${UI.emptyState('✅','Fila limpa','Nenhuma movimentação pendente de validação.')}</div>`
+        : `<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
+          ${pendentes.map(m => `
+          <div style="background:#fff;border-radius:12px;padding:18px;box-shadow:var(--shadow);border:1.5px solid #fde68a">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap">
+                  <span class="chip chip-blue">${m.prop.numero}</span>
+                  <span class="badge badge-${m.status==='Cumprida'?'green':'blue'}">${m.status}</span>
+                </div>
+                <div style="font-size:14px;font-weight:600;margin-bottom:3px">${m.prop.descricao}</div>
+                <div class="text-muted">${m.prop.orgaoResponsavel} · ${m.responsavel} · ${UI.fmt(m.data)}</div>
+              </div>
+              <span class="validacao-badge val-pendente">⏳ Aguard. NAD</span>
+            </div>
+            <div style="background:#f8fafc;border-radius:8px;padding:12px;font-size:13px;line-height:1.7;margin-bottom:14px">${m.descricao}</div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-success btn-sm" onclick="Pages.Workflow.aprovar(${m.prop.id},${m.id})">✅ Aprovar</button>
+              <button class="btn btn-danger btn-sm" onclick="Pages.Workflow.openDevolucao(${m.prop.id},${m.id})">↩️ Devolver</button>
+              <button class="btn btn-ghost btn-sm" onclick="Pages.Proposicoes.viewById(${m.prop.id})">Ver proposição</button>
+            </div>
+          </div>`).join('')}
+        </div>`}
+
+      ${UI.secDiv('Proposições para Decisão Final')}
+      ${!propsDecisao.length
+        ? `<div class="card">${UI.emptyState('📋','Nenhuma proposição','Nenhuma proposição aguardando decisão final.')}</div>`
+        : `<div class="card">
+        <table>
+          <thead><tr><th>Número</th><th>Órgão</th><th>Descrição</th><th>Status</th><th>Informes</th><th></th></tr></thead>
+          <tbody>
+            ${propsDecisao.map(p=>`<tr>
+              <td><span class="chip chip-blue">${p.numero}</span></td>
+              <td>${p.orgaoResponsavel}</td>
+              <td class="ellipsis" style="max-width:220px">${p.descricao}</td>
+              <td>${UI.getStatusBadge(p.status)}</td>
+              <td class="mono">${p.historico.filter(h=>h.tipo==='comprovacao').length + (p.movimentacoes||[]).filter(m=>m.validacao==='aprovada').length}</td>
+              <td><button class="btn btn-primary btn-sm" onclick="Pages.Workflow.openDecisaoModal(${p.id})">⚖ Decidir</button></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`}`;
+  }
+
+  let _decisao = 'encerrar';
+  function openDecisaoModal(propId) {
+    const p = State.get().proposicoes.find(x=>x.id===propId);
+    _decisao = 'encerrar';
+    UI.openModal(`⚖ Decidir — ${p.numero}`, `
+      <div style="margin-bottom:14px">
+        <div class="text-muted" style="font-size:11px">Proposição</div>
+        <div style="font-size:14px;font-weight:600">${p.descricao}</div>
+        <div class="text-muted">${p.orgaoResponsavel} · ${p.unidade||''}</div>
+      </div>
+      ${UI.secDiv('Decisão')}
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+        ${[
+          {val:'encerrar',    icon:'✅', label:'Encerrar (cumprimento aceito)',       color:'#059669', bg:'#f0fdf4', border:'#bbf7d0'},
+          {val:'devolver',    icon:'↩️', label:'Devolver com nota (pede complementação)', color:'#dc2626', bg:'#fef2f2', border:'#fecaca'},
+          {val:'republicar',  icon:'🔄', label:'Republicar (cumprimento parcial, novo prazo)', color:'#7c3aed', bg:'#f5f3ff', border:'#ddd6fe'},
+          {val:'prejudicada', icon:'⊘',  label:'Prejudicada (fato superveniente)',    color:'#64748b', bg:'#f8fafc', border:'#e2e8f0'},
+        ].map(d=>`
+          <label id="dec_${d.val}" onclick="Pages.Workflow._setDecisao('${d.val}')"
+            style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;border:2px solid ${d.border};background:${d.bg};cursor:pointer;transition:var(--transition)">
+            <input type="radio" name="decisao" value="${d.val}" ${d.val==='encerrar'?'checked':''} style="accent-color:${d.color}">
+            <span style="font-size:16px">${d.icon}</span>
+            <span style="font-size:13px;font-weight:600;color:${d.color}">${d.label}</span>
+          </label>`).join('')}
+      </div>
+      <div class="mb-20">
+        <label class="form-label">Justificativa <span class="req">*</span></label>
+        <textarea class="form-textarea" id="dec_just" rows="5" placeholder="Fundamente a decisão..."></textarea>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-primary" style="flex:1" onclick="Pages.Workflow.saveDecisao(${propId})">⚖ Registrar Decisão</button>
+        <button class="btn btn-ghost" onclick="UI.closeModal()">Cancelar</button>
+      </div>`, 620);
+  }
+
+  function _setDecisao(val) {
+    _decisao = val;
+    ['encerrar','devolver','republicar','prejudicada'].forEach(v => {
+      const el = document.getElementById('dec_'+v);
+      if (el) el.style.boxShadow = v===val ? '0 0 0 2px #3b82f6' : 'none';
+    });
+  }
+
+  function saveDecisao(propId) {
+    const just = document.getElementById('dec_just')?.value?.trim();
+    if (!just) { UI.toast('Preencha a justificativa','warn'); return; }
+    const p = State.get().proposicoes.find(x=>x.id===propId);
+    const prev = [...p.status];
+    let novo;
+
+    switch (_decisao) {
+      case 'encerrar':
+        novo = ['encerrada','finalizada'];
+        State.updateProposicao(propId, { status:novo });
+        break;
+      case 'devolver': {
+        novo = [...p.status];
+        const lastApproved = (p.movimentacoes||[]).filter(m=>m.validacao==='aprovada').slice(-1)[0];
+        if (lastApproved) {
+          State.updateMovimentacao(propId, lastApproved.id, { validacao:'devolvida', notaNAD:just });
+        }
+        break;
+      }
+      case 'republicar':
+        novo = ['aguardando_comprovacao', p.status[1]];
+        State.updateProposicao(propId, { status:novo });
+        break;
+      case 'prejudicada':
+        novo = ['encerrada','prejudicada'];
+        State.updateProposicao(propId, { status:novo });
+        break;
+    }
+
+    State.addHistorico(propId, {
+      tipo:'avaliacao', data:new Date().toISOString(),
+      usuario:State.get().currentUser.nome, descricao:just,
+      statusAnterior:prev, statusNovo:novo||prev,
+    });
+    UI.closeModal();
+    UI.toast(_decisao==='devolver'?'Movimentação devolvida para complementação.':'Decisão registrada!');
+    renderAvaliarDecidir();
+  }
+
   // ── COMPROVAÇÃO ────────────────────────────────────────────────
   function renderComprovacao() {
     const props = State.get().proposicoes.filter(p =>
       p.status.includes('aguardando_comprovacao') || (p.rascunhos||[]).length > 0);
     document.getElementById('mainContent').innerHTML = `
-      <div class="page-header"><h1>Comprovação</h1></div>
+      <div class="page-header"><h1>Informes Recebidos</h1></div>
       <div class="card">
         <table>
           <thead><tr><th>Nº</th><th>Órgão</th><th>Descrição</th><th>Prazo</th><th>Status</th><th>Rascunhos</th><th></th></tr></thead>
@@ -263,7 +403,7 @@ Pages.Workflow = (() => {
     const disp = State.get().proposicoes.filter(p => !p.dataPublicacao && !p.status.includes('encerrada'));
     document.getElementById('mainContent').innerHTML = `
       <div class="page-header-row page-header">
-        <div><h1>Publicação</h1><p>${disp.length} disponível(eis)</p></div>
+        <div><h1>Publicar Proposições</h1><p>${disp.length} disponível(eis)</p></div>
         <button class="btn btn-success" onclick="Pages.Workflow.publicarSel()">📤 Publicar Selecionadas</button>
       </div>
       <div class="card">
@@ -305,6 +445,7 @@ Pages.Workflow = (() => {
   return {
     renderValidacao, aprovar, openDevolucao, devolver, openModalMovNAD, setMovStatus, saveMovNAD,
     renderAvaliacao, openAvaliacaoModal, saveAvaliacao,
+    renderAvaliarDecidir, openDecisaoModal, _setDecisao, saveDecisao,
     renderComprovacao, openRascunho, saveRascunho, openRevisao, assinarEnviar,
     renderPublicacao, publicarSel,
   };

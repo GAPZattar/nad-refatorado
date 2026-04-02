@@ -9,6 +9,3 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') UI.closeModal();
 });
-
-// Namespace de páginas (cada módulo se registra aqui)
-window.Pages = window.Pages || {};
