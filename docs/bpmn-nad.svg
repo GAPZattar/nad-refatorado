@@ -1,0 +1,331 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1020" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#059669"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="1020" fill="#f8fafc"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="1440" height="52" fill="#0c1828"/>
+  <text x="720" y="33" text-anchor="middle" fill="white" font-size="16" font-weight="700" letter-spacing="0.5">BPMN — Sistema NAD · Fluxo Principal de Acompanhamento de Proposições · Corregedoria Nacional CNMP</text>
+
+  <!-- ═══════════════════════════════════════════
+       LANES
+  ═══════════════════════════════════════════ -->
+
+  <!-- Lane labels background -->
+  <rect x="0" y="52" width="120" height="968" fill="#1e3352"/>
+
+  <!-- Lane: SCI/CNMP -->
+  <rect x="0" y="52"  width="120" height="160" fill="#162236" opacity="0.95"/>
+  <text transform="rotate(-90,60,132)" x="0" y="0" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700" letter-spacing="1">SCI / CNMP</text>
+
+  <!-- Lane: COCI NAD -->
+  <rect x="0" y="212" width="120" height="350" fill="#1d3a6e" opacity="0.9"/>
+  <text transform="rotate(-90,60,387)" x="0" y="0" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700" letter-spacing="1">COCI — NAD</text>
+
+  <!-- Lane: Correicionado (MP/Membro) -->
+  <rect x="0" y="562" width="120" height="220" fill="#1e3a1e" opacity="0.9"/>
+  <text transform="rotate(-90,60,672)" x="0" y="0" text-anchor="middle" fill="#86efac" font-size="11" font-weight="700" letter-spacing="1">CORREICIONADO (MP / Membro)</text>
+
+  <!-- Lane: Gabinete/Corregedor -->
+  <rect x="0" y="782" width="120" height="238" fill="#3b1d6e" opacity="0.9"/>
+  <text transform="rotate(-90,60,901)" x="0" y="0" text-anchor="middle" fill="#d8b4fe" font-size="11" font-weight="700" letter-spacing="1">GABINETE / CORREGEDOR</text>
+
+  <!-- Lane separators -->
+  <line x1="120" y1="212" x2="1440" y2="212" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="120" y1="562" x2="1440" y2="562" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="120" y1="782" x2="1440" y2="782" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- ═══════════════════════════════════════════
+       LANE 1 — SCI / CNMP
+  ═══════════════════════════════════════════ -->
+
+  <!-- Start event -->
+  <circle cx="195" cy="132" r="22" fill="#fff" stroke="#0369a1" stroke-width="3" filter="url(#shadow)"/>
+  <circle cx="195" cy="132" r="15" fill="#0369a1" opacity="0.15"/>
+  <text x="195" y="137" text-anchor="middle" fill="#0369a1" font-size="16">▶</text>
+  <text x="195" y="170" text-anchor="middle" fill="#334155" font-size="10" font-weight="600">Início</text>
+
+  <!-- Task: Realizar Correição -->
+  <rect x="250" y="106" width="140" height="52" rx="8" fill="#fff" stroke="#0369a1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="250" y="106" width="140" height="12" rx="8" fill="#0369a1" opacity="0.15"/>
+  <text x="254" y="118" fill="#0369a1" font-size="8" font-weight="700">ATIVIDADE</text>
+  <text x="320" y="137" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Realizar Ato</text>
+  <text x="320" y="150" text-anchor="middle" fill="#475569" font-size="10">Correcional</text>
+
+  <!-- Task: Gerar XML SCI -->
+  <rect x="430" y="106" width="140" height="52" rx="8" fill="#fff" stroke="#0369a1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="430" y="106" width="140" height="12" rx="8" fill="#0369a1" opacity="0.15"/>
+  <text x="434" y="118" fill="#0369a1" font-size="8" font-weight="700">SISTEMA (SCI)</text>
+  <text x="500" y="137" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Gerar XML</text>
+  <text x="500" y="150" text-anchor="middle" fill="#475569" font-size="10">Relatório SCI</text>
+
+  <!-- Arrows lane 1 -->
+  <line x1="217" y1="132" x2="248" y2="132" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="390" y1="132" x2="428" y2="132" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Data object: XML file -->
+  <rect x="600" y="100" width="52" height="62" rx="4" fill="#fff" stroke="#64748b" stroke-width="1.5" filter="url(#shadow)"/>
+  <polygon points="638,100 652,114 638,114" fill="#64748b" opacity="0.3"/>
+  <line x1="638" y1="100" x2="638" y2="114" stroke="#64748b" stroke-width="1"/>
+  <line x1="638" y1="114" x2="652" y2="114" stroke="#64748b" stroke-width="1"/>
+  <text x="626" y="138" text-anchor="middle" fill="#334155" font-size="10" font-weight="600">XML</text>
+  <text x="626" y="150" text-anchor="middle" fill="#475569" font-size="9">SCI</text>
+
+  <line x1="570" y1="132" x2="598" y2="132" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+
+  <!-- Downward flow from XML to COCI -->
+  <line x1="626" y1="162" x2="626" y2="212" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="626" y1="212" x2="626" y2="235" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════════════════════════════════
+       LANE 2 — COCI NAD
+  ═══════════════════════════════════════════ -->
+
+  <!-- Task: Importar XML -->
+  <rect x="556" y="240" width="140" height="52" rx="8" fill="#fff" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="556" y="240" width="140" height="12" rx="8" fill="#1d4ed8" opacity="0.2"/>
+  <text x="560" y="252" fill="#1d4ed8" font-size="8" font-weight="700">COCI</text>
+  <text x="626" y="271" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Importar SCI/XML</text>
+  <text x="626" y="284" text-anchor="middle" fill="#475569" font-size="10">revisar prévia</text>
+
+  <!-- Task: Revisar proposições -->
+  <rect x="730" y="240" width="140" height="52" rx="8" fill="#fff" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="730" y="240" width="140" height="12" rx="8" fill="#1d4ed8" opacity="0.2"/>
+  <text x="734" y="252" fill="#1d4ed8" font-size="8" font-weight="700">COCI</text>
+  <text x="800" y="271" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Revisar e Ajustar</text>
+  <text x="800" y="284" text-anchor="middle" fill="#475569" font-size="10">proposições</text>
+
+  <!-- Task: Publicar -->
+  <rect x="904" y="240" width="140" height="52" rx="8" fill="#fff" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="904" y="240" width="140" height="12" rx="8" fill="#1d4ed8" opacity="0.2"/>
+  <text x="908" y="252" fill="#1d4ed8" font-size="8" font-weight="700">COCI</text>
+  <text x="974" y="271" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Publicar Proposições</text>
+  <text x="974" y="284" text-anchor="middle" fill="#475569" font-size="10">definir prazo</text>
+
+  <!-- Task: Fila Validação -->
+  <rect x="556" y="420" width="140" height="52" rx="8" fill="#fff" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="556" y="420" width="140" height="12" rx="8" fill="#f59e0b" opacity="0.3"/>
+  <text x="560" y="432" fill="#92400e" font-size="8" font-weight="700">COCI — VALIDAÇÃO</text>
+  <text x="626" y="451" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Fila de Validação</text>
+  <text x="626" y="464" text-anchor="middle" fill="#475569" font-size="10">analisar informe</text>
+
+  <!-- Gateway: Validar movimentação -->
+  <polygon points="750,446 774,470 798,446 774,422" fill="#fff" stroke="#1d4ed8" stroke-width="2" filter="url(#shadow)"/>
+  <text x="774" y="451" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="700">?</text>
+  <text x="774" y="490" text-anchor="middle" fill="#334155" font-size="10" font-weight="600">Válida?</text>
+
+  <!-- Task: Avaliar -->
+  <rect x="904" y="420" width="140" height="52" rx="8" fill="#fff" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="904" y="420" width="140" height="12" rx="8" fill="#8b5cf6" opacity="0.2"/>
+  <text x="908" y="432" fill="#5b21b6" font-size="8" font-weight="700">COCI — AVALIAÇÃO</text>
+  <text x="974" y="451" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Avaliar Cumprimento</text>
+  <text x="974" y="464" text-anchor="middle" fill="#475569" font-size="10">status + valoração</text>
+
+  <!-- Task: Devolver -->
+  <rect x="730" y="490" width="140" height="44" rx="8" fill="#fff" stroke="#dc2626" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="730" y="490" width="140" height="10" rx="8" fill="#dc2626" opacity="0.15"/>
+  <text x="734" y="501" fill="#dc2626" font-size="8" font-weight="700">COCI — DEVOLUÇÃO</text>
+  <text x="800" y="516" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Devolver com Nota</text>
+
+  <!-- Gateway: Encerrar? -->
+  <polygon points="1078,446 1102,470 1126,446 1102,422" fill="#fff" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1102" y="451" text-anchor="middle" fill="#059669" font-size="14" font-weight="700">?</text>
+  <text x="1102" y="490" text-anchor="middle" fill="#334155" font-size="10" font-weight="600">Integral?</text>
+
+  <!-- Task: Encerrar -->
+  <rect x="1156" y="420" width="130" height="52" rx="8" fill="#fff" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="1156" y="420" width="130" height="12" rx="8" fill="#059669" opacity="0.2"/>
+  <text x="1160" y="432" fill="#059669" font-size="8" font-weight="700">COCI</text>
+  <text x="1221" y="451" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Encerrar Proposição</text>
+  <text x="1221" y="464" text-anchor="middle" fill="#475569" font-size="10">finalizada / prejudicada</text>
+
+  <!-- Task: Republicar (loop) -->
+  <rect x="904" y="500" width="130" height="44" rx="8" fill="#fff" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5,2" filter="url(#shadow)"/>
+  <text x="969" y="519" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Republicar</text>
+  <text x="969" y="532" text-anchor="middle" fill="#475569" font-size="10">novo prazo</text>
+
+  <!-- COCI arrows -->
+  <line x1="696" y1="266" x2="728" y2="266" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="870" y1="266" x2="902" y2="266" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Publicar → down to correicionado lane -->
+  <line x1="974" y1="292" x2="974" y2="562" stroke="#475569" stroke-width="1.5"/>
+  <line x1="974" y1="562" x2="974" y2="598" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Fila validação arrows -->
+  <line x1="696" y1="446" x2="748" y2="446" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Gateway → Aprovar (right) -->
+  <line x1="798" y1="446" x2="902" y2="446" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <text x="848" y="440" text-anchor="middle" fill="#059669" font-size="10" font-weight="700">Sim</text>
+  <!-- Gateway → Devolver (down) -->
+  <line x1="774" y1="470" x2="774" y2="490" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <text x="784" y="485" fill="#dc2626" font-size="10" font-weight="700">Não</text>
+
+  <!-- Devolver → back to correicionado -->
+  <line x1="730" y1="512" x2="700" y2="512" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="700" y1="512" x2="700" y2="562" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="700" y1="562" x2="700" y2="598" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+  <!-- Avaliar → Encerrar gateway -->
+  <line x1="1044" y1="446" x2="1076" y2="446" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Gateway → Encerrar -->
+  <line x1="1126" y1="446" x2="1154" y2="446" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <text x="1140" y="440" fill="#059669" font-size="10" font-weight="700">Sim</text>
+  <!-- Gateway → Republicar (down) -->
+  <line x1="1102" y1="470" x2="1102" y2="522" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="1102" y1="522" x2="1034" y2="522" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="1112" y="500" fill="#92400e" font-size="10" font-weight="700">Parcial</text>
+
+  <!-- Republicar → back to Publicar arrow -->
+  <line x1="904" y1="522" x2="880" y2="522" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="880" y1="522" x2="880" y2="266" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5,2"/>
+  <line x1="880" y1="266" x2="902" y2="266" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="840" y="396" fill="#92400e" font-size="9" font-weight="600" transform="rotate(-90,840,396)">republicação</text>
+
+  <!-- Correicionado → Fila validação -->
+  <line x1="626" y1="562" x2="626" y2="420" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════════════════════════════════
+       LANE 3 — CORREICIONADO
+  ═══════════════════════════════════════════ -->
+
+  <!-- Task: Receber notificação -->
+  <rect x="904" y="590" width="140" height="52" rx="8" fill="#fff" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="904" y="590" width="140" height="12" rx="8" fill="#15803d" opacity="0.2"/>
+  <text x="908" y="602" fill="#15803d" font-size="8" font-weight="700">MEMBRO / MP</text>
+  <text x="974" y="621" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Receber Proposição</text>
+  <text x="974" y="634" text-anchor="middle" fill="#475569" font-size="10">portal do membro</text>
+
+  <!-- Task: Executar ações -->
+  <rect x="730" y="590" width="140" height="52" rx="8" fill="#fff" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="730" y="590" width="140" height="12" rx="8" fill="#15803d" opacity="0.2"/>
+  <text x="734" y="602" fill="#15803d" font-size="8" font-weight="700">MEMBRO / MP</text>
+  <text x="800" y="621" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Executar Ações</text>
+  <text x="800" y="634" text-anchor="middle" fill="#475569" font-size="10">de cumprimento</text>
+
+  <!-- Task: Informar movimentação -->
+  <rect x="556" y="590" width="140" height="52" rx="8" fill="#fff" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="556" y="590" width="140" height="12" rx="8" fill="#15803d" opacity="0.2"/>
+  <text x="560" y="602" fill="#15803d" font-size="8" font-weight="700">MEMBRO / MP</text>
+  <text x="626" y="621" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Informar Movimentação</text>
+  <text x="626" y="634" text-anchor="middle" fill="#475569" font-size="10">enviar para NAD</text>
+
+  <!-- Task: Complementar (devolução) -->
+  <rect x="630" y="692" width="140" height="52" rx="8" fill="#fff" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,2" filter="url(#shadow)"/>
+  <text x="634" y="706" fill="#dc2626" font-size="8" font-weight="700">APÓS DEVOLUÇÃO</text>
+  <text x="700" y="721" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Complementar</text>
+  <text x="700" y="734" text-anchor="middle" fill="#475569" font-size="10">reenviar ao NAD</text>
+
+  <!-- Correicionado arrows -->
+  <line x1="1044" y1="616" x2="1156" y2="616" stroke="#475569" stroke-width="1.5"/>
+  <text x="1100" y="608" text-anchor="middle" fill="#334155" font-size="9">recebe via portal</text>
+  <line x1="870" y1="616" x2="902" y2="616" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="696" y1="616" x2="728" y2="616" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Devolver → Complementar -->
+  <line x1="700" y1="642" x2="700" y2="690" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrow-red)"/>
+  <!-- Complementar → Informar Movimentação -->
+  <line x1="630" y1="718" x2="626" y2="718" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="626" y1="718" x2="626" y2="644" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrow-red)"/>
+
+  <!-- ═══════════════════════════════════════════
+       LANE 4 — GABINETE / CORREGEDOR
+  ═══════════════════════════════════════════ -->
+
+  <!-- Task: Monitorar dashboard -->
+  <rect x="556" y="820" width="150" height="52" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="556" y="820" width="150" height="12" rx="8" fill="#7c3aed" opacity="0.2"/>
+  <text x="560" y="832" fill="#7c3aed" font-size="8" font-weight="700">CORREGEDOR</text>
+  <text x="631" y="851" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Monitorar Painel</text>
+  <text x="631" y="864" text-anchor="middle" fill="#475569" font-size="10">KPIs, alertas, MPs</text>
+
+  <!-- Task: Gerar relatório -->
+  <rect x="740" y="820" width="150" height="52" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="740" y="820" width="150" height="12" rx="8" fill="#7c3aed" opacity="0.2"/>
+  <text x="744" y="832" fill="#7c3aed" font-size="8" font-weight="700">CORREGEDOR</text>
+  <text x="815" y="851" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Exportar Relatório</text>
+  <text x="815" y="864" text-anchor="middle" fill="#475569" font-size="10">PDF / JSON</text>
+
+  <!-- Task: Deliberar -->
+  <rect x="924" y="820" width="150" height="52" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="924" y="820" width="150" height="12" rx="8" fill="#7c3aed" opacity="0.2"/>
+  <text x="928" y="832" fill="#7c3aed" font-size="8" font-weight="700">CORREGEDOR</text>
+  <text x="999" y="851" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Deliberar / Despachar</text>
+  <text x="999" y="864" text-anchor="middle" fill="#475569" font-size="10">encaminhamentos</text>
+
+  <!-- Gabinete arrows -->
+  <line x1="706" y1="846" x2="738" y2="846" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="890" y1="846" x2="922" y2="846" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Vertical connection: COCI encerrar → Gabinete monitorar (dashed, read-only) -->
+  <line x1="1221" y1="472" x2="1221" y2="890" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <line x1="1221" y1="890" x2="1076" y2="890" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4,3" opacity="0.5" marker-end="url(#arrow)"/>
+  <text x="1320" y="710" fill="#7c3aed" font-size="9" opacity="0.7" transform="rotate(-90,1320,710)">visibilidade contínua</text>
+
+  <!-- End event -->
+  <circle cx="1160" cy="846" r="22" fill="#fff" stroke="#059669" stroke-width="3" filter="url(#shadow)"/>
+  <circle cx="1160" cy="846" r="14" fill="#059669" opacity="0.2"/>
+  <circle cx="1160" cy="846" r="9" fill="#059669"/>
+  <line x1="1074" y1="846" x2="1136" y2="846" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <text x="1160" y="883" text-anchor="middle" fill="#334155" font-size="10" font-weight="600">Fim</text>
+
+  <!-- ═══════════════════════════════════════════
+       LEGEND
+  ═══════════════════════════════════════════ -->
+  <rect x="140" y="936" width="1280" height="70" rx="8" fill="white" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="172" y="958" fill="#334155" font-size="11" font-weight="700">LEGENDA:</text>
+
+  <!-- Start event legend -->
+  <circle cx="264" cy="954" r="9" fill="#0369a1" opacity="0.15" stroke="#0369a1" stroke-width="2"/>
+  <text x="279" y="958" fill="#334155" font-size="10">Início</text>
+
+  <!-- End event legend -->
+  <circle cx="340" cy="954" r="9" fill="#059669" stroke="#059669" stroke-width="2"/>
+  <text x="355" y="958" fill="#334155" font-size="10">Fim</text>
+
+  <!-- Task legend -->
+  <rect x="405" y="945" width="36" height="18" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="447" y="958" fill="#334155" font-size="10">Atividade (COCI)</text>
+
+  <!-- Task Correicionado legend -->
+  <rect x="555" y="945" width="36" height="18" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="597" y="958" fill="#334155" font-size="10">Atividade (Correicionado)</text>
+
+  <!-- Gateway legend -->
+  <polygon points="718,945 729,956 718,967 707,956" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="736" y="958" fill="#334155" font-size="10">Gateway (decisão)</text>
+
+  <!-- Data object legend -->
+  <rect x="828" y="945" width="22" height="26" rx="2" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+  <polygon points="840,945 850,955 840,955" fill="#64748b" opacity="0.3"/>
+  <text x="856" y="958" fill="#334155" font-size="10">Objeto de dados</text>
+
+  <!-- Dashed arrow legend -->
+  <line x1="940" y1="953" x2="978" y2="953" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5,2" marker-end="url(#arrow)"/>
+  <text x="984" y="958" fill="#334155" font-size="10">Loop (republicação)</text>
+
+  <!-- Red arrow legend -->
+  <line x1="1080" y1="953" x2="1108" y2="953" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <text x="1114" y="958" fill="#334155" font-size="10">Devolução</text>
+
+  <!-- Second row legend -->
+  <text x="172" y="986" fill="#334155" font-size="11" font-weight="700">REGRAS:</text>
+  <text x="225" y="986" fill="#475569" font-size="10">① SCI gera XML após cada ato correcional   ② COCI importa, revisa e publica proposições   ③ Membro informa cumprimento via portal   ④ NAD valida (aprova/devolve)   ⑤ NAD avalia e encerra ou republica</text>
+
+  <!-- Version stamp -->
+  <text x="1400" y="1010" text-anchor="end" fill="#94a3b8" font-size="9">NAD v2.1 · CNMP / COCI · 2025</text>
+</svg>

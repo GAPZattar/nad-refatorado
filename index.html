@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAD · Núcleo de Acompanhamento de Decisões · CNMP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- ── LOGIN ─────────────────────────────────────────────────────── -->
+<div id="loginScreen">
+  <div class="login-wrap">
+    <div class="login-brand">
+      <div class="login-logo">⚖</div>
+      <h1>Sistema NAD</h1>
+      <p>Núcleo de Acompanhamento de Decisões<br>COCI · Corregedoria Nacional do CNMP</p>
+    </div>
+    <div class="login-box">
+      <div class="login-box-title">Selecione o perfil de acesso</div>
+      <div id="loginProfiles" class="login-profiles"></div>
+      <button id="loginBtn" class="login-submit" disabled onclick="Auth.login()">
+        Selecione um perfil para continuar
+      </button>
+    </div>
+    <div class="login-footer">Ambiente de demonstração · Dados fictícios</div>
+  </div>
+</div>
+
+<!-- ── APP ───────────────────────────────────────────────────────── -->
+<div id="appLayout" class="hidden">
+  <aside id="sidebar"></aside>
+  <main id="mainContent"></main>
+</div>
+
+<!-- ── MODAL ─────────────────────────────────────────────────────── -->
+<div id="modalOverlay" class="hidden" onclick="UI.handleOverlayClick(event)">
+  <div id="modalBox" class="modal-box"></div>
+</div>
+
+<!-- ── TOAST ─────────────────────────────────────────────────────── -->
+<div id="toastContainer"></div>
+
+<!-- ── SCRIPTS (ordem importa) ──────────────────────────────────── -->
+<script src="js/config.js"></script>
+<script src="js/state.js"></script>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/router.js"></script>
+<script src="js/sci-import.js"></script>
+<script src="js/pages/dashboard.js"></script>
+<script src="js/pages/correicoes.js"></script>
+<script src="js/pages/proposicoes.js"></script>
+<script src="js/pages/workflow.js"></script>
+<script src="js/pages/usuarios.js"></script>
+<script src="js/pages/membro.js"></script>
+<script src="js/pages/relatorios.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
